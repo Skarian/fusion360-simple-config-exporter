@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.vscode/
+.agent/
+addins/SimpleConfigExporter/palette.generated.html
+AGENTS.md
