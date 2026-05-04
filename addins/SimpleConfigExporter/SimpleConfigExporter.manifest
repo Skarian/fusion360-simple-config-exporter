@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "7e092d0e-73d8-4bb9-9c7a-5c8f2f8d73aa",
+  "author": "Skarian",
+  "description": {
+    "": "Export selected component configurations from Fusion user parameter values."
+  },
+  "version": "1.0.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

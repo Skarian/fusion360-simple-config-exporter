@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simple Config Exporter</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <noscript>JavaScript is disabled in this Fusion palette.</noscript>
+      <section class="toolbar" aria-label="Config controls">
+        <label class="field component-picker">
+          <span>Component</span>
+          <select id="componentSelect"></select>
+        </label>
+        <button id="addParameterButton" type="button">Add Parameter</button>
+        <button id="addVariantButton" type="button">Add Config</button>
+        <button id="refreshButton" type="button">Refresh</button>
+        <button id="helpButton" type="button">Help</button>
+      </section>
+
+      <section class="table-shell" aria-label="Configs">
+        <table id="variantTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="footer-controls">
+        <label class="field mode-field">
+          <span>Export Mode</span>
+          <select id="exportModeSelect">
+            <option value="step">STEP Files</option>
+            <option value="fusion">Fusion Files (Read-Only)</option>
+          </select>
+        </label>
+        <label class="field output-field" id="outputFolderField">
+          <span>Output Folder</span>
+          <input id="outputFolderInput" type="text">
+        </label>
+        <button id="chooseFolderButton" type="button">Choose</button>
+        <button id="exportButton" type="button">Export STEP</button>
+      </section>
+
+      <div class="progress" id="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div id="status" role="status"></div>
+      <section class="run-log" aria-label="Export log">
+        <div class="run-log-title">Run Log</div>
+        <div id="runLog"></div>
+      </section>
+      <div class="modal-overlay" id="parameterDialog" aria-hidden="true">
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="parameterDialogTitle">
+          <div class="modal-header">
+            <div id="parameterDialogTitle">Add Parameter</div>
+            <button id="closeParameterDialogButton" class="remove" type="button">x</button>
+          </div>
+          <label class="field">
+            <span>Parameter</span>
+            <select id="parameterSelect"></select>
+          </label>
+          <div class="modal-actions">
+            <button id="cancelParameterButton" type="button">Cancel</button>
+            <button id="confirmParameterButton" type="button">Add Parameter</button>
+          </div>
+        </section>
+      </div>
+      <div class="modal-overlay" id="helpDialog" aria-hidden="true">
+        <section class="modal help-modal" role="dialog" aria-modal="true" aria-labelledby="helpDialogTitle">
+          <div class="modal-header">
+            <div id="helpDialogTitle">Simple Config Exporter</div>
+            <button id="closeHelpDialogButton" class="remove" type="button">x</button>
+          </div>
+          <div class="help-content">
+            <h2>How it works</h2>
+            <p>Choose a component, add user parameters, enter one row per config, then export each row.</p>
+            <h2>STEP Files</h2>
+            <p>Saves local .step files to the output folder you choose.</p>
+            <h2>Fusion Files (Read-Only)</h2>
+            <p>Requires the parent design to be saved to Fusion cloud. Saves each config to a variants folder beside the parent design, then marks each saved Fusion file read-only.</p>
+            <p>Fusion may freeze or feel slow during this mode because each generated file must be saved, opened, marked read-only, and closed.</p>
+            <h2>Notes</h2>
+            <p>Original parameter values are restored after export. Only components with at least one body are shown. Fusion cloud search and folder results may take 5-10 minutes to update.</p>
+          </div>
+          <div class="modal-actions">
+            <button id="dismissHelpButton" type="button">Close</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
